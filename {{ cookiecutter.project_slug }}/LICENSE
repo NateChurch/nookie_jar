@@ -1,0 +1,2 @@
+Copyright {{ cookiecutter.current_year }} - {{ cookiecutter.author }}({{ cookiecutter.github }})
+

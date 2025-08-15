@@ -1,0 +1,140 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Docker: Build Image",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "build",
+                "-f",
+                "deploy/docker/{{ cookiecutter.project_slug }}.Dockerfile",
+                "-t",
+                "{{ cookiecutter.project_slug }}:latest",
+                "."
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Run Container",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "--rm",
+                "-p",
+                "80:80",
+                "--env-file",
+                ".env",
+                "{{ cookiecutter.project_slug }}:latest"
+            ],
+            "group": "test",
+            "dependsOn": "Docker: Build Image",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Run Container with Volume",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "--rm",
+                "-p",
+                "80:80",
+                "--env-file",
+                ".env",
+                "-v",
+                "${workspaceFolder}/src:/code",
+                "{{ cookiecutter.project_slug }}:latest"
+            ],
+            "group": "test",
+            "dependsOn": "Docker: Build Image",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Run Tests in Container",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "run",
+                "--rm",
+                "--env-file",
+                ".env",
+                "-v",
+                "${workspaceFolder}/src:/code",
+                "-v",
+                "${workspaceFolder}/tests:/code/tests",
+                "{{ cookiecutter.project_slug }}:latest",
+                "poetry",
+                "run",
+                "python",
+                "-m",
+                "pytest",
+                "tests/"
+            ],
+            "group": "test",
+            "dependsOn": "Docker: Build Image",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Stop All Containers",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "stop",
+                "$(docker ps -q)"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Clean Up",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "system",
+                "prune",
+                "-f"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

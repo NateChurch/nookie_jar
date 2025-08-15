@@ -1,0 +1,91 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Project",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "{{ cookiecutter.project_slug }}.main",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/src",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "Run Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "tests"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "Docker: Debug in Container",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "{{ cookiecutter.project_slug }}.main",
+      "console": "integratedTerminal",
+      "cwd": "/code",
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}",
+          "remoteRoot": "/code"
+        }
+      ],
+      "env": {
+        "PYTHONPATH": "/code"
+      },
+      "preLaunchTask": "Docker: Build Image"
+    },
+    {
+      "name": "Docker: Run Tests in Container",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "tests"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "/code",
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}",
+          "remoteRoot": "/code"
+        }
+      ],
+      "env": {
+        "PYTHONPATH": "/code"
+      },
+      "preLaunchTask": "Docker: Build Dev Image"
+    },
+    {
+      "name": "Docker: Test This File in Container",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "${relativeFile}",
+        "-v"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "/code",
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}",
+          "remoteRoot": "/code"
+        }
+      ],
+      "env": {
+        "PYTHONPATH": "/code"
+      },
+      "preLaunchTask": "Docker: Build Dev Image"
+    }
+  ]
+}

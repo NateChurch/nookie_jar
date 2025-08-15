@@ -1,0 +1,12 @@
+{
+    "recommendations": [
+        "ms-vscode-remote.vscode-remote-extensionpack",
+        "ms-mssql.sql-database-projects-vscode",
+        "ms-vscode.vscode-node-azure-pack",
+        "ms-toolsai.python-ds-extension-pack",
+        "ms-azuretools.vscode-docker",
+        "njpwerner.autodocstring",
+        "vscode-icons-team.vscode-icons",
+        "ms-python.debugpy"
+    ]
+}

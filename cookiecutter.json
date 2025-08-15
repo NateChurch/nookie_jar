@@ -1,0 +1,11 @@
+{
+    "project_name": "Cookiecutter Base",
+    "project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '_') }}",
+    "author": "NateChurch",
+    "email": "nathan_church@yahoo.com",
+    "github": "https://github.com/NateChurch",
+    "current_year": "{% now 'utc', '%Y' %}",
+    "description": "A base template for cookiecutter projects.",
+    "_extensions": []
+}
+

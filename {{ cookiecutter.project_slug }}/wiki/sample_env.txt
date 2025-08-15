@@ -1,0 +1,48 @@
+# Secrets go here, but do not commit this file.
+# It should be in the .gitignore file.
+# It also includes many of the normal settings you would have in a .env file.
+PROCESS_NAME={{ cookiecutter.project_slug }}
+LOG_LEVEL=DEBUG
+ENVIRONMENT=local
+
+# Key Vault 
+# KEY_VAULT_URI=https://your-key-vault-name.vault.azure.net/
+
+# # Service Principal and Entra Credentials
+# # Name correctly in order to use azure.identity.DefaultCredential
+# # https://learn.microsoft.com/en-us/python/api/overview/azure/identity-readme?view=azure-python
+# # https://learn.microsoft.com/en-us/python/api/overview/azure/identity/how-to-use-default-azure-credential?view=azure-python
+# AZURE_TENANT_ID=
+# AZURE_SUBSCRIPTION_ID=
+# AZURE_CLIENT_ID=
+# AZURE_CLIENT_SECRET=
+
+# # C2 Logging
+# C2_SERVER=
+# C2_NAME=
+# C2_USERNAME=
+# C2_PASSWORD=
+# C2_TSC=
+# C2_LOG_ENABLED=
+
+# # data lake
+# AZURE_DATALAKE_URL=https://datalake_name.blob.core.windows.net/
+# AZURE_DATALAKE_CONTAINER=test
+
+# # Open AI
+# AZURE_OPENAI_API_KEY=
+# ENDPOINT_URL=https://myopenai.openai.azure.com/
+# DEPLOYMENT_NAME=gpt-4.1
+
+# Run app_config.add_database_config(prefix='MYDB')
+# then you can use app_config.MYDB_SQLALCHEMY_URI or app_config.MYDB_PYODBC_URI
+# MYDB_SERVER=wayne_enterprises.database.windows.net
+# MYDB_NAME=bat_cave
+# MYDB_USERNAME=svc_dcia
+# MYDB_PASSWORD=superSecretPASWO0ORD
+# MYDB_TSC=Yes
+
+
+
+
+

@@ -1,0 +1,32 @@
+{
+    "debug.internalConsoleOptions": "neverOpen",
+    "html.validate.styles": false,
+    "python.defaultInterpreterPath": "${workspaceRoot}/.venv/bin/python",
+    "terminal.integrated.env.linux": {
+        "PYTHONPATH": "${workspaceRoot}/src",
+        "POETRY_VIRTUALENVS_IN_PROJECT": "true",
+        "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.cwd": "${workspaceFolder}",
+    "editor.formatOnSave": true,
+    "flake8.args": [
+        "--max-line-length=88",
+        "--extend-ignore=E203"
+    ],
+    "[python]": {
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit",
+            "source.fixAll": "explicit"
+        },
+        "editor.formatOnType": true
+    },
+    "docker.images.checkForOutdatedImages": true,
+    "docker.dockerPath": "docker",
+    "docker.containers.groupBy": "None",
+    "docker.showStartPage": false
+}
